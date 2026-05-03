@@ -1,8 +1,16 @@
 name: Aprendendo Artefatos
 
 on:
-  push:
   workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'
+  push:
+    branches:
+      - 'feature/**'
+    paths:
+      - 'src/**'
+      - '!src/docs/**'
+
 
 jobs:
   gerador:
